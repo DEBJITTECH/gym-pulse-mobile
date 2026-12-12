@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <title>IronPulse GymOps // Mobile App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="phone-shell" class="phone-shell">
+    <!-- Mobile App Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="gym-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="gym-title" id="hdr-gym-name">IronPulse Fitness</div>
+          <div class="gym-sub" id="hdr-date">Today · GymOps Mobile</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-toggle-width" title="Switch Phone / Desktop Width">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-open-settings" title="Gym & WhatsApp Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable App Viewport -->
+    <main class="app-main">
+      <!-- SCREEN 1: HOME -->
+      <section class="screen active" id="screen-home">
+        <div class="hero-card">
+          <div class="hero-left">
+            <span class="pill-volt">TODAY'S ATTENDANCE</span>
+            <h2 class="hero-count"><span id="home-checked-in">0</span> / <span id="home-total-members">0</span></h2>
+            <p class="hero-sub">Members checked in today</p>
+            <div class="hero-chips">
+              <button class="chip-btn" id="btn-quick-qr">
+                <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
+                QR Check-In
+              </button>
+              <button class="chip-btn volt" id="btn-quick-add-member">+ Add Member</button>
+            </div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 90 90" class="ring-svg">
+              <circle class="ring-bg" cx="45" cy="45" r="36" />
+              <circle class="ring-fg" id="home-att-ring" cx="45" cy="45" r="36" />
+            </svg>
+            <div class="ring-label" id="home-att-pct">0%</div>
+          </div>
+        </div>
+
+        <!-- Interactive 2x2 KPI Grid -->
+        <div class="kpi-grid-2">
+          <article class="kpi-tile clickable" data-jump="profit">
+            <div class="kpi-top">
+              <span class="kpi-lbl">Gross Profit (Month)</span>
+              <span class="kpi-arrow">&rarr;</span>
+            </div>
+            <strong class="kpi-num emerald" id="home-gross">₹0</strong>
+            <span class="kpi-foot" id="home-net">Net: ₹0</span>
+          </article>
+          <article class="kpi-tile clickable" data-jump="fees-overdue">
+            <div class="kpi-top">
+              <span class="kpi-lbl">Fees Due / Overdue</span>
+              <span class="kpi-arrow">&rarr;</span>
+            </div>
+            <strong class="kpi-num crimson" id="home-overdue">0</strong>
+            <span class="kpi-foot" id="home-receivable">₹0 pending</span>
+          </article>
+          <article class="kpi-tile clickable" data-jump="fees-absent">
+            <div class="kpi-top">
+              <span class="kpi-lbl">Absent 4+ Days</span>
+              <span class="kpi-arrow">&rarr;</span>
+            </div>
+            <strong class="kpi-num amber" id="home-absent">0</strong>
+            <span class="kpi-foot">Tap to message on WA</span>
+          </article>
+          <article class="kpi-tile clickable" data-jump="checkin">
+            <div class="kpi-top">
+              <span class="kpi-lbl">Fee Collection Rate</span>
+              <span class="kpi-arrow">&rarr;</span>
+            </div>
+            <strong class="kpi-num cyan" id="home-collection">100%</strong>
+            <span class="kpi-foot">Tap to mark attendance</span>
+          </article>
+        </div>
+
+        <!-- Needs Attention Today (Priority Action Feed) -->
+        <div class="section-head">
+          <h3>Needs Attention Today</h3>
+          <button class="btn-wa-pill" id="btn-home-wa-batch">WhatsApp Queue</button>
+        </div>
+        <div class="list-stack" id="home-attention-list"></div>
+
+        <!-- Recent Floor Check-Ins -->
+        <div class="section-head">
+          <h3>Checked In Today</h3>
+          <button class="link-btn" data-nav="checkin">All Members &rarr;</button>
+        </div>
+        <div class="list-stack" id="home-recent-checkins"></div>
+      </section>
+
+      <!-- SCREEN 2: CHECK-IN (ATTENDANCE) -->
+      <section class="screen" id="screen-checkin">
+        <div class="search-row">
+          <input type="search" id="att-search" class="mobile-input" placeholder="Search member name, ID, or plan..." />
+          <button class="btn-volt-sm" id="btn-qr-scan-2">QR Pass</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-pills" id="att-filters">
+            <button class="fpill active" data-filter="all">All</button>
+            <button class="fpill" data-filter="pending">Pending</button>
+            <button class="fpill" data-filter="done">Checked In</button>
+          </div>
+          <select id="session-select" class="compact-select" aria-label="Session">
+            <option value="Morning">Morning</option>
+            <option value="Evening">Evening</option>
+            <option value="PT">PT Session</option>
+          </select>
+        </div>
+
+        <div class="list-stack" id="att-member-list"></div>
+      </section>
+
+      <!-- SCREEN 3: FEES & WHATSAPP ALERTS -->
+      <section class="screen" id="screen-fees">
+        <div class="wa-top-card">
+          <div>
+            <div class="wa-top-lbl">PENDING FEES &amp; REMINDERS</div>
+            <div class="wa-top-val" id="fees-pending-summary">₹0 pending across 0 members</div>
+          </div>
+          <button class="btn-wa" id="btn-batch-wa">Send All</button>
+        </div>
+
+        <input type="search" id="fee-search" class="mobile-input" placeholder="Search member for fee or WhatsApp..." />
+
+        <div class="filter-pills" id="fee-filters">
+          <button class="fpill active" data-filter="all">All</button>
+          <button class="fpill" data-filter="overdue">Overdue</button>
+          <button class="fpill" data-filter="due_soon">Due Soon</button>
+          <button class="fpill" data-filter="absent">Absent 4d+</button>
+          <button class="fpill" data-filter="paid">Paid</button>
+        </div>
+
+        <div class="list-stack" id="fee-member-list"></div>
+
+        <div class="section-head" style="margin-top: 8px;">
+          <h3>Sent WhatsApp Alerts</h3>
+          <span class="muted-xs" id="wa-log-count">0 sent</span>
+        </div>
+        <div class="list-stack" id="wa-alert-history"></div>
+      </section>
+
+      <!-- SCREEN 4: MONTH-END TOTAL GROSS PROFIT -->
+      <section class="screen" id="screen-profit">
+        <div class="profit-toolbar">
+          <select id="profit-month-select" class="compact-select" style="font-weight:700;"></select>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btn-add-expense">+ Expense</button>
+            <button class="chip-btn volt" id="btn-export-csv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="profit-hero">
+          <div class="profit-hero-top">
+            <div>
+              <span class="kpi-lbl">MONTH-END TOTAL GROSS PROFIT</span>
+              <div class="profit-big" id="prof-gross">₹0</div>
+            </div>
+            <div class="margin-pill" id="prof-margin">0% Margin</div>
+          </div>
+          <div class="profit-split">
+            <div>
+              <span class="muted-xs">Expenses</span>
+              <strong class="crimson" id="prof-expenses">₹0</strong>
+            </div>
+            <div>
+              <span class="muted-xs">Net Profit</span>
+              <strong class="emerald" id="prof-net">₹0</strong>
+            </div>
+            <div>
+              <span class="muted-xs">If Pending Paid</span>
+              <strong class="cyan" id="prof-projected">₹0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method Breakdown -->
+        <div class="card-block">
+          <div class="section-head">
+            <h3>Collection by Method</h3>
+            <span class="muted-xs" id="prof-coll-rate">100% collected</span>
+          </div>
+          <div class="method-bar">
+            <div class="m-seg upi" id="bar-upi" style="width:0%"></div>
+            <div class="m-seg card" id="bar-card" style="width:0%"></div>
+            <div class="m-seg cash" id="bar-cash" style="width:0%"></div>
+          </div>
+          <div class="method-legend">
+            <span><i class="dot upi"></i> UPI <b id="val-upi">₹0</b></span>
+            <span><i class="dot card"></i> Card <b id="val-card">₹0</b></span>
+            <span><i class="dot cash"></i> Cash <b id="val-cash">₹0</b></span>
+          </div>
+        </div>
+
+        <!-- 4-Month Interactive Profit Chart -->
+        <div class="card-block">
+          <div class="section-head">
+            <h3>4-Month Revenue, Expenses &amp; Net</h3>
+            <div class="chart-legend-mini">
+              <span><i class="dot upi"></i>Gross</span>
+              <span><i class="dot exp"></i>Exp</span>
+              <span><i class="dot net"></i>Net</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="profit-canvas"></canvas>
+            <div id="profit-tooltip" class="chart-tip hidden"></div>
+          </div>
+        </div>
+
+        <!-- Ledger with Filter -->
+        <div class="section-head">
+          <h3>Month Ledger</h3>
+          <div class="ledger-tabs" id="ledger-filters">
+            <button class="ltab active" data-lfilter="all">All</button>
+            <button class="ltab" data-lfilter="income">Income</button>
+            <button class="ltab" data-lfilter="expense">Expenses</button>
+          </div>
+        </div>
+        <div class="list-stack" id="profit-ledger"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Mobile Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-nav="checkin">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Check-In</span>
+      </button>
+      <button class="nav-item" data-nav="fees">
+        <span class="nav-badge hidden" id="nav-fees-badge">0</span>
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Fees &amp; WA</span>
+      </button>
+      <button class="nav-item" data-nav="profit">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Profit</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Bottom Sheet: Member Profile Detail -->
+    <div id="sheet-profile" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3 id="prof-sheet-title">Member Profile</h3>
+          <button class="icon-btn" data-close="sheet-profile">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div id="prof-sheet-meta" class="profile-summary"></div>
+          <div class="profile-actions">
+            <button class="chip-btn volt" id="prof-btn-checkin">Check In Now</button>
+            <button class="btn-wa" id="prof-btn-wa">WhatsApp Alert</button>
+            <button class="chip-btn" id="prof-btn-pay">Collect Fee</button>
+          </div>
+          <div class="muted-xs" style="margin-top:4px;font-weight:700;">RECENT PAYMENTS</div>
+          <div id="prof-sheet-payments" class="list-stack" style="max-height:150px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: WhatsApp Composer Preview -->
+    <div id="sheet-wa-compose" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>WhatsApp Alert Preview</h3>
+          <button class="icon-btn" data-close="sheet-wa-compose">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div id="wa-comp-target" class="pay-target"></div>
+          <div class="filter-pills" id="wa-tone-pills">
+            <button class="fpill active" data-wtype="fee_overdue">Overdue</button>
+            <button class="fpill" data-wtype="fee_due">Friendly Due</button>
+            <button class="fpill" data-wtype="absent_streak">Miss You (Absent)</button>
+          </div>
+          <label class="m-field">
+            <span>Message (Editable before sending)</span>
+            <textarea id="wa-comp-text" rows="4"></textarea>
+          </label>
+          <div style="display:flex;gap:8px;">
+            <button class="chip-btn" id="btn-wa-copy" style="flex:1;justify-content:center;">Copy Text</button>
+            <button class="btn-wa" id="btn-wa-send-now" style="flex:2;padding:11px;">Open &amp; Send on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Add Member -->
+    <div id="sheet-member" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>Add New Gym Member</h3>
+          <button class="icon-btn" data-close="sheet-member">✕</button>
+        </div>
+        <div class="sheet-body">
+          <label class="m-field"><span>Full Name</span><input id="new-mem-name" placeholder="e.g. Siddharth Roy" /></label>
+          <label class="m-field"><span>WhatsApp Number (with country code)</span><input id="new-mem-phone" placeholder="+919876543210" /></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label class="m-field"><span>Plan</span>
+              <select id="new-mem-plan">
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Annual">Annual</option>
+                <option value="PT Pro">PT Pro</option>
+              </select>
+            </label>
+            <label class="m-field"><span>Fee Amount (₹)</span>
+              <input id="new-mem-fee" type="number" value="1500" />
+            </label>
+          </div>
+          <button class="btn-volt-full" id="btn-save-member">Save Member</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Record Payment -->
+    <div id="sheet-pay" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>Collect Fee Payment</h3>
+          <button class="icon-btn" data-close="sheet-pay">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div id="pay-member-label" class="pay-target">Member</div>
+          <label class="m-field"><span>Amount (₹)</span><input id="pay-amount" type="number" /></label>
+          <label class="m-field"><span>Payment Method</span>
+            <select id="pay-method">
+              <option value="UPI">UPI (GPay / PhonePe)</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+            </select>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="pay-send-wa" checked />
+            <span>Send WhatsApp Payment Receipt</span>
+          </label>
+          <button class="btn-volt-full" id="btn-confirm-pay">Confirm Payment &amp; Renew Due Date</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Add Expense -->
+    <div id="sheet-expense" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>Add Monthly Expense</h3>
+          <button class="icon-btn" data-close="sheet-expense">✕</button>
+        </div>
+        <div class="sheet-body">
+          <label class="m-field"><span>Expense Title</span><input id="exp-title" placeholder="e.g. AC Servicing / Supplements" /></label>
+          <label class="m-field"><span>Amount (₹)</span><input id="exp-amount" type="number" placeholder="1200" /></label>
+          <label class="m-field"><span>Category</span>
+            <select id="exp-category">
+              <option value="Facility">Facility / Rent</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Payroll">Trainer Payroll</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <button class="btn-volt-full" id="btn-save-expense">Save Expense</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: QR Quick Check-In -->
+    <div id="sheet-qr" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>QR Desk Pass Check-In</h3>
+          <button class="icon-btn" data-close="sheet-qr">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div class="qr-scanner-box">
+            <div class="qr-laser"></div>
+            <div class="qr-text">READY TO SCAN PASS</div>
+          </div>
+          <label class="m-field"><span>Select Member Pass</span>
+            <select id="qr-member-select"></select>
+          </label>
+          <button class="btn-volt-full" id="btn-qr-confirm">Check In via QR Pass</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Batch WhatsApp Queue -->
+    <div id="sheet-wa-batch" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>WhatsApp Reminder Queue</h3>
+          <button class="icon-btn" data-close="sheet-wa-batch">✕</button>
+        </div>
+        <div class="sheet-body">
+          <p class="muted-xs" style="margin-top:0;">Tap Send on each member to launch WhatsApp with their tailored fee reminder:</p>
+          <div id="wa-batch-list" class="list-stack" style="max-height:280px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Settings -->
+    <div id="sheet-settings" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h3>Gym &amp; WhatsApp Settings</h3>
+          <button class="icon-btn" data-close="sheet-settings">✕</button>
+        </div>
+        <div class="sheet-body">
+          <label class="m-field"><span>Gym Name</span><input id="set-gym-name" /></label>
+          <label class="m-field"><span>Currency Symbol</span><input id="set-currency" maxlength="3" /></label>
+          <label class="check-row">
+            <input type="checkbox" id="set-wa-cloud" />
+            <span>Enable Meta WhatsApp Cloud API (optional)</span>
+          </label>
+          <label class="m-field"><span>WhatsApp Phone Number ID</span><input id="set-wa-phone-id" placeholder="Optional Cloud API ID" /></label>
+          <label class="m-field"><span>WhatsApp Access Token</span><input id="set-wa-token" type="password" placeholder="Optional Bearer Token" /></label>
+          <button class="btn-volt-full" id="btn-save-settings">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

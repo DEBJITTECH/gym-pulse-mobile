@@ -1,0 +1,18 @@
+{
+  "name": "IronPulse GymOps",
+  "short_name": "GymOps",
+  "description": "Mobile Gym Attendance, Fees Tracker, WhatsApp Alerts & Month-End Gross Profit App",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080b12",
+  "theme_color": "#a3e635",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
